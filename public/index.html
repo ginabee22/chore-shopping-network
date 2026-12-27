@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chore Shopping Network</title>
+<meta name="description" content="A personal agent that sells you your own unfinished chores on late-night television.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c4155b'/%3E%3Cpath d='M16 4l3 8 9 1-7 5 3 9-8-5-8 5 3-9-7-5 9-1z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<section class="tv" aria-label="Television">
+ <div class="screen">
+  <div class="side">
+   <div class="logo"><b>CSN</b><span>Chore Shopping Network</span></div>
+   <div class="tag"><small id="itemno">Item</small><s id="was"></s><strong id="price">...</strong><span id="terms"></span></div>
+   <div class="clock"><small>Next item in</small><b id="clock">0:45</b></div>
+  </div>
+  <div class="stage">
+   <div class="curtain"></div><div class="bulbs" id="bulbs"></div>
+   <div class="live"><i></i><span id="mode">Tuning in</span></div>
+   <svg class="host" id="host" viewBox="0 0 220 300" role="img" aria-label="Randy Tinsel, your host">
+    <g class="arm"><path d="M52 210 Q8 190 22 138" stroke="#0f8f86" stroke-width="30" fill="none" stroke-linecap="round"/><circle cx="22" cy="126" r="15" fill="#e9a97c"/><path d="M14 118v-20M22 114V90M30 118v-18" stroke="#e9a97c" stroke-width="8" stroke-linecap="round"/><circle cx="22" cy="104" r="5" fill="#ffd23f"/></g>
+    <path d="M36 300Q30 200 84 186h52q54 14 48 114z" fill="#12a89d"/><path d="M84 186l26 60 26-60-14-8H98z" fill="#fff4d6"/>
+    <path d="M84 186l-18 30 18 8-6 14 32 62v-54zM136 186l18 30-18 8 6 14-32 62v-54z" fill="#ffd23f"/>
+    <path d="M110 200l-18-10v20zM110 200l18-10v20z" fill="#c4155b"/><circle cx="110" cy="200" r="5" fill="#8d0c40"/>
+    <path d="M94 160h32v28q-16 14-32 0z" fill="#d58f62"/>
+    <path d="M66 98q0-48 44-48t44 48v24q0 48-44 52-44-4-44-52z" fill="#f0b48a"/>
+    <ellipse cx="65" cy="118" rx="8" ry="13" fill="#e9a97c"/><ellipse cx="155" cy="118" rx="8" ry="13" fill="#e9a97c"/>
+    <path d="M58 104Q44 50 76 30q30-28 66-8 34 16 20 82-8-14-10-28-46 10-80-6-8 12-14 34z" fill="#5a2d16"/><path d="M76 42q34-26 74 0M70 58q40-20 84-2" stroke="#8a4a26" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g class="eyes"><ellipse cx="92" cy="112" rx="9" ry="10" fill="#fff"/><ellipse cx="128" cy="112" rx="9" ry="10" fill="#fff"/><circle cx="93" cy="113" r="5" fill="#2a1a12"/><circle cx="129" cy="113" r="5" fill="#2a1a12"/></g>
+    <path d="M80 96q12-9 23-2M117 94q12-7 23 2" stroke="#5a2d16" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M110 114q8 16-2 20" stroke="#c97f54" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="mouth"><path d="M90 146h40q-4 20-20 20t-20-20z" fill="#7a1230"/><path d="M92 146h36l-2 6H94z" fill="#fff"/></g>
+    <path d="M82 146q14-14 28-4 14-10 28 4-14 4-28-1-14 5-28 1z" fill="#5a2d16"/>
+    <g class="mic"><path d="M168 300l-14-70" stroke="#333" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="216" r="15" fill="#777"/><path d="M137 212l26 6M139 222l22-12" stroke="#aaa" stroke-width="2"/><circle cx="160" cy="258" r="16" fill="#e9a97c"/></g>
+   </svg>
+   <div class="plinth" id="plinth"><div class="rays"></div><div class="item" id="prop" aria-hidden="true">📦</div><div class="velvet"></div></div>
+   <div class="burst" id="burst"><span id="hook"></span></div>
+   <div class="lower"><h1 id="name">Please stand by</h1><p id="line" aria-live="polite"></p></div>
+   <div class="stamp" id="stamp" hidden></div>
+  </div>
+ </div>
+ <div class="ticker"><div id="ticker"></div></div>
+ <div class="controls">
+  <button id="buy" class="buy">Order now</button>
+  <button id="skip">Change channel</button>
+  <button id="sound" aria-pressed="false">Turn sound on</button>
+ </div>
+ <p class="msg" id="msg" role="status"></p>
+</section>
+
+<section class="paper">
+ <div class="col"><h2>Your orders</h2><ul id="orders"></ul><h2>Delivered</h2><ul id="done"></ul></div>
+ <div class="col"><h2>Coming up tonight</h2><ol id="guide"></ol></div>
+ <div class="col"><h2>What the agent did</h2><ul id="log" class="log"></ul>
+  <form id="member"><label for="pin">Owner's PIN</label><div><input id="pin" type="password" autocomplete="current-password"><button>Sign in</button></div><p id="who"></p></form>
+ </div>
+</section>
+</main>
+<dialog id="desk"><form method="dialog"><h2>Returns desk</h2><p id="deskline"></p><div id="reasons"></div><button value="">Keep it after all</button></form></dialog>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
